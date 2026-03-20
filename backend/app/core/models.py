@@ -9,7 +9,8 @@ class HarmonizeRequest(BaseModel):
 class HarmonizeResponse(BaseModel):
     status: str
     verified: bool
-    fhir_resource: dict[str, Any]
+    fhir_resource: dict
+    resource_id: Optional[str] = None
 
 # --- Basic FHIR structures ---
 class Coding(BaseModel):

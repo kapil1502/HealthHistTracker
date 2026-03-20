@@ -8,8 +8,8 @@ const { Title, Text } = Typography;
 export default function EmergencySnapshot() {
   const [medicalRecords, setMedicalRecords] = useState([]);
 
-  const handleDataHarmonized = (fhirData) => {
-    setMedicalRecords((prev) => [...prev, fhirData]);
+  const handleDataHarmonized = (data) => {
+    setMedicalRecords((prev) => [...prev, data]);
   };
 
   return (
@@ -37,15 +37,24 @@ export default function EmergencySnapshot() {
                   <Row justify="space-between" align="middle">
                     <Col>
                       <Text strong style={{ fontSize: '20px' }}>
-                        {record.medicationCodeableConcept.coding[0].display}
+                        {record.fhir_resource.medicationCodeableConcept.coding[0].display}
                       </Text>
                       <br/>
                       <Text type="secondary">
-                        Dosage: {record.dosage[0].text}
+                        Dosage: {record.fhir_resource.dosage[0].text}
                       </Text>
+                      {record.resource_id && (
+                        <div style={{ marginTop: '8px' }}>
+                          <Text type="secondary" style={{ fontSize: '12px' }}>
+                            FHIR Store Ref: {record.resource_id}
+                          </Text>
+                        </div>
+                      )}
                     </Col>
                     <Col>
-                      <Tag color="success" icon={<SafetyCertificateOutlined />}>Verified</Tag>
+                      <Tag color={record.status === 'verified' ? "success" : "warning"} icon={<SafetyCertificateOutlined />}>
+                        {record.status.toUpperCase()}
+                      </Tag>
                     </Col>
                   </Row>
                   <Divider />

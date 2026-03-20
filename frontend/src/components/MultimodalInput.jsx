@@ -11,18 +11,15 @@ export default function MultimodalInput({ onHarmonized }) {
     if (!values.userInput) return;
     setLoading(true);
     try {
-      // Connects to FastAPI backend
-      const response = await axios.post('http://localhost:8000/api/v1/harmonize', {
+      const response = await axios.post('/api/v1/harmonize', {
         user_input: values.userInput,
         patient_id: "patient-001"
       });
       
-      if (response.data.status === "success") {
-        message.success("Successfully harmonized and verified!");
+      if (response.data.status === "verified" || response.data.status === "requires_review") {
+        message.success("Successfully processed!");
         onHarmonized(response.data.fhir_resource);
         form.resetFields();
-      } else {
-        message.warning("Data extracted but requires manual review.");
       }
     } catch (error) {
       message.error("Failed to connect to Harmonizer API.");
@@ -31,23 +28,48 @@ export default function MultimodalInput({ onHarmonized }) {
     }
   };
 
+  const handleFileUpload = async (file, type) => {
+    setLoading(true);
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('patient_id', "patient-001");
+
+    try {
+      const response = await axios.post('/api/v1/process-file', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      
+      if (response.data.status === "verified" || response.data.status === "requires_review") {
+        message.success(`File processed via Google Cloud ${type === 'audio' ? 'Speech' : 'Vision'}!`);
+        onHarmonized(response.data.fhir_resource);
+      }
+    } catch (error) {
+      message.error(`Failed to process ${type} file.`);
+    } finally {
+      setLoading(false);
+    }
+    return false; // Prevent AntD default upload
+  };
+
   return (
-    <Spin spinning={loading} tip="Analyzing with Gemini 1.5 Flash...">
+    <Spin spinning={loading} tip="Synergizing Google Cloud AI (Vertex, STT, Healthcare)...">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {/* Screen Reader Live Region */}
         <div aria-live="polite" style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }}>
           {loading ? "System is extracting entities using AI. Please wait." : "System ready for input."}
         </div>
 
-        <Upload maxCount={1} beforeUpload={() => false}>
+        <Upload maxCount={1} beforeUpload={(file) => handleFileUpload(file, 'image')} showUploadList={false}>
           <Button aria-label="Upload Photo Button" icon={<UploadOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
-            Upload Photo
+            Upload Photo (GCS + Vision)
           </Button>
         </Upload>
         
-        <Button aria-label="Record Voice Memo Button" icon={<AudioOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
-          Voice Memo
-        </Button>
+        <Upload maxCount={1} beforeUpload={(file) => handleFileUpload(file, 'audio')} showUploadList={false}>
+          <Button aria-label="Record Voice Memo Button" icon={<AudioOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
+            Upload Voice (GCS + STT)
+          </Button>
+        </Upload>
         
         <Form form={form} onFinish={handleTextSubmit} layout="vertical">
           <Form.Item name="userInput" rules={[{ required: true, message: 'Please input text' }]}>

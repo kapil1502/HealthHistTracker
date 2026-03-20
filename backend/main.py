@@ -4,8 +4,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 import os
+import vertexai
 from dotenv import load_dotenv
 import logging
+
+load_dotenv()
+
+# Global Vertex AI Init
+GCP_PROJECT = os.getenv("GCP_PROJECT_ID")
+GCP_LOCATION = os.getenv("GCP_LOCATION", "us-central1")
+if GCP_PROJECT:
+    vertexai.init(project=GCP_PROJECT, location=GCP_LOCATION)
+
 try:
     import google.cloud.logging
     client = google.cloud.logging.Client()
@@ -14,8 +24,6 @@ except Exception:
     logging.basicConfig(level=logging.INFO)
 
 logger = logging.getLogger("medical-harmonizer")
-
-load_dotenv()
 
 app = FastAPI(title="Medical History Harmonizer API")
 
