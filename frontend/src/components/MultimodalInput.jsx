@@ -32,28 +32,34 @@ export default function MultimodalInput({ onHarmonized }) {
   };
 
   return (
-    <Spin spinning={loading} tip="Analyzing with Gemini 3 Flash...">
+    <Spin spinning={loading} tip="Analyzing with Gemini 1.5 Flash...">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        {/* Screen Reader Live Region */}
+        <div aria-live="polite" style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }}>
+          {loading ? "System is extracting entities using AI. Please wait." : "System ready for input."}
+        </div>
+
         <Upload maxCount={1} beforeUpload={() => false}>
-          <Button icon={<UploadOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
+          <Button aria-label="Upload Photo Button" icon={<UploadOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
             Upload Photo
           </Button>
         </Upload>
         
-        <Button icon={<AudioOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
+        <Button aria-label="Record Voice Memo Button" icon={<AudioOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
           Voice Memo
         </Button>
         
         <Form form={form} onFinish={handleTextSubmit} layout="vertical">
           <Form.Item name="userInput" rules={[{ required: true, message: 'Please input text' }]}>
              <Input.TextArea 
+              aria-label="Manual Medical Data Text Input Box"
               rows={4} 
               placeholder="e.g. I take that red heart pill every morning" 
               style={{ fontSize: '18px' }}
              />
           </Form.Item>
           <Form.Item>
-            <Button type="primary" htmlType="submit" icon={<SendOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
+            <Button aria-label="Submit Text Analysis Request" type="primary" htmlType="submit" icon={<SendOutlined />} style={{ width: '100%', height: '60px', fontSize: '18px' }}>
               Process Text
             </Button>
           </Form.Item>

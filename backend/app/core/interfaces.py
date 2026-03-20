@@ -3,8 +3,8 @@ from typing import Any
 
 class LLMProvider(ABC):
     @abstractmethod
-    def extract_entities(self, input_text: str, contextual_prompt: str) -> dict[str, Any]:
-        """Extracts medical facts from unstructured text."""
+    async def extract_entities(self, input_text: str, contextual_prompt: str) -> dict[str, Any]:
+        """Extracts medical facts from unstructured text asynchronously."""
         pass
 
 class ClinicalVerifier(ABC):

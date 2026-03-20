@@ -18,6 +18,7 @@ export default function EmergencySnapshot() {
         {/* Urgent Info Column */}
         <Col xs={24} md={16}>
           <Card 
+            role="region" aria-label="Critical Active Allergies"
             title={<Title level={3} style={{ color: '#ff4d4f', margin: 0 }}>ACTIVE ALLERGIES</Title>} 
             bordered={false} 
             style={{ background: '#2b1515', borderColor: '#a8071a', marginBottom: '24px' }}
@@ -27,7 +28,7 @@ export default function EmergencySnapshot() {
             </Text>
           </Card>
 
-          <Card title={<Title level={3} style={{ margin: 0 }}>Current Medications</Title>} bordered={false}>
+          <Card role="region" aria-label="Parsed Current Medications" title={<Title level={3} style={{ margin: 0 }}>Current Medications</Title>} bordered={false}>
             {medicalRecords.length === 0 ? (
               <Empty description="No medications recorded yet." />
             ) : (
@@ -56,13 +57,13 @@ export default function EmergencySnapshot() {
 
         {/* Action Column */}
         <Col xs={24} md={8}>
-          <Card title={<Title level={3} style={{ margin: 0 }}>Emergency Contact</Title>} bordered={false} style={{ marginBottom: '24px' }}>
-            <Button type="primary" danger size="large" icon={<PhoneOutlined />} style={{ width: '100%', height: '80px', fontSize: '22px' }}>
+          <Card role="region" aria-label="Emergency Proxies Links" title={<Title level={3} style={{ margin: 0 }}>Emergency Contact</Title>} bordered={false} style={{ marginBottom: '24px' }}>
+            <Button aria-label="Dial Emergency Proxy Immediate" type="primary" danger size="large" icon={<PhoneOutlined />} style={{ width: '100%', height: '80px', fontSize: '22px' }}>
               Dial Proxxy
             </Button>
           </Card>
           
-          <Card title={<Title level={3} style={{ margin: 0 }}>Input New Data</Title>} bordered={false}>
+          <Card role="region" aria-label="Upload New Medical Records" title={<Title level={3} style={{ margin: 0 }}>Input New Data</Title>} bordered={false}>
              <MultimodalInput onHarmonized={handleDataHarmonized} />
           </Card>
         </Col>

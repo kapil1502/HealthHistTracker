@@ -5,6 +5,15 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 import os
 from dotenv import load_dotenv
+import logging
+try:
+    import google.cloud.logging
+    client = google.cloud.logging.Client()
+    client.setup_logging()
+except Exception:
+    logging.basicConfig(level=logging.INFO)
+
+logger = logging.getLogger("medical-harmonizer")
 
 load_dotenv()
 

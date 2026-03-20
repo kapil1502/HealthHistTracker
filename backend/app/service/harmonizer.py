@@ -7,10 +7,10 @@ class HarmonizerService:
         self.llm = llm
         self.verifier = verifier
         
-    def process_request(self, request: HarmonizeRequest) -> HarmonizeResponse:
+    async def process_request(self, request: HarmonizeRequest) -> HarmonizeResponse:
         system_prompt = "You are a medical data extraction assistant."
         
-        extracted = self.llm.extract_entities(request.user_input, system_prompt)
+        extracted = await self.llm.extract_entities(request.user_input, system_prompt)
         med_name = extracted.get("medication", "Unknown")
         freq = extracted.get("frequency", "Unknown")
         
